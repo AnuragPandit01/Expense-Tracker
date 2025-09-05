@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="output.css" rel="stylesheet" />
+  <title>Expense Tracker</title>
+
+  <!-- ✅ Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+<body
+  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-400 via-yellow-300 to-orange-200 p-6"
+>
+  <div
+    class="w-full max-w-lg bg-white/90 backdrop-blur-lg shadow-2xl rounded-2xl p-8 space-y-6 animate-fadeIn"
+  >
+    <!-- Title -->
+    <h1
+      class="text-3xl font-bold text-center text-gray-800 tracking-wide flex items-center justify-center gap-2"
+    >
+      <i class="fa-solid fa-wallet text-orange-500"></i> Expense Tracker
+    </h1>
+
+    <!-- Form -->
+    <form id="expense-form" class="space-y-4">
+      <input
+        type="text"
+        id="expense-name"
+        placeholder="Expense Name"
+        required
+        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:outline-none shadow-sm"
+      />
+      <input
+        type="number"
+        id="expense-amount"
+        placeholder="Expense Amount"
+        required
+        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:outline-none shadow-sm"
+      />
+      <button
+        type="submit"
+        class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl shadow-md transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+      >
+        <i class="fa-solid fa-plus"></i> Add Expense
+      </button>
+    </form>
+
+    <!-- Expenses List -->
+    <div>
+      <h2
+        class="text-2xl font-semibold text-gray-800 mb-3 flex items-center gap-2"
+      >
+        <i class="fa-solid fa-list"></i> Expenses
+      </h2>
+      <ul id="expense-list" class="space-y-3">
+        <!-- Dynamic expenses will show here -->
+      </ul>
+    </div>
+
+    <!-- Total -->
+    <div
+      id="total"
+      class="bg-gray-100 rounded-xl p-4 flex justify-between items-center shadow-inner"
+    >
+      <h3 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
+        <i class="fa-solid fa-sack-dollar text-green-500"></i> Total:
+      </h3>
+      <span id="total-amount" class="text-xl font-bold text-green-600"
+        >$0.00</span
+      >
+    </div>
+  </div>
+
+  <!-- ✅ Custom Animation -->
+  <style>
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.8s ease-out;
+    }
+  </style>
+
+  <script src="script.js"></script>
+</body>
+</html>
